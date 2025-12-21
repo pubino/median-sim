@@ -2,16 +2,14 @@ package median;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 import java.awt.image.*;
 import java.util.*;
 import java.io.*;
-import java.net.*;
 import java.text.*;
 
 import myutil.*;
 
-public class Median extends Applet implements ActionListener
+public class Median extends Panel implements ActionListener, SimApp
 {
 	TextField N;
 	Button MediateButton;
@@ -36,6 +34,10 @@ public class Median extends Applet implements ActionListener
 	    MediateButton.addActionListener(this);
 
 	    mc.setSize(300,300);
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
         public void actionPerformed(ActionEvent e)
