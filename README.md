@@ -100,8 +100,3 @@ This converges to the geometric median (also called the L1-median or Fermat poin
 - **Geometric Median**: Robust to outliers AND rotation-invariant
 
 The Cauchy distribution used for random points has heavy tails, often producing outliers that dramatically show the difference between these measures.
-
-## License
-
-Copyright 1997, Princeton University.
-Based on original work by Robert Vanderbei.
