@@ -1,5 +1,7 @@
 # Median Simulator
 
+Part of [Vanderbei's Java Simulations](https://github.com/pubino/vanderbei-apps) collection.
+
 An interactive Java application for visualizing the Weiszfeld algorithm for computing the geometric median. Originally developed by Professor Robert Vanderbei, Princeton University (1997).
 
 ## Overview
