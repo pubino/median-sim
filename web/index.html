@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Median</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><a href="https://pubino.github.io/vanderbei-apps/#median-sim">Vanderbei’s applications</a> · Princeton University</p>
+      <h1>Median</h1>
+      <p class="intro">Compare the centroid, coordinatewise median, and Weiszfeld estimates for the same sample of points. Step through the iterations to see how the total distance changes.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="simulation-heading">
+      <h2 id="simulation-heading">Compare estimates</h2>
+      <div class="viewer">
+        <div class="sky">
+          <div class="sky-frame">
+            <canvas id="plot" width="640" height="640" role="img" aria-label="Sample points and estimates of the center"></canvas>
+            <span id="loading" class="loading">Loading Python…</span>
+          </div>
+          <ul class="plot-legend" aria-label="Plot colors">
+            <li><span class="swatch point"></span> Sample point</li>
+            <li><span class="swatch centroid"></span> Centroid</li>
+            <li><span class="swatch coordinate"></span> Coordinate median</li>
+            <li><span class="swatch weiszfeld"></span> Weiszfeld estimate</li>
+          </ul>
+          <dl class="distance">
+            <dt>Centroid distance</dt><dd id="centroid">—</dd>
+            <dt>Coordinate median distance</dt><dd id="coordinate">—</dd>
+            <dt>Weiszfeld distance</dt><dd id="weiszfeld">—</dd>
+          </dl>
+        </div>
+        <form id="settings" class="controls">
+          <fieldset id="inputs" disabled>
+            <legend class="sr-only">Sample parameters</legend>
+            <div class="form-grid">
+              <label class="field">Points<input type="number" min="1" max="100" step="1" value="10" required></label>
+              <label class="field">Seed<input id="seed" type="number" min="0" max="4294967295" step="1" value="524" required></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button id="compute" disabled>Generate sample</button>
+            <button id="new-seed" class="secondary" type="button" disabled>New seed</button>
+          </div>
+          <div class="view-controls">
+            <div class="iteration-label"><label for="iteration">Weiszfeld iteration</label><output id="iteration-value" for="iteration">—</output></div>
+            <input id="iteration" type="range" min="0" max="10" step="1" value="0" disabled>
+            <button id="play" class="secondary" type="button" disabled>Play iterations</button>
+          </div>
+          <p class="hint">Distance is the sum of straight-line distances from an estimate to all sample points.</p>
+          <p id="status" class="hint" role="status">Loading the Python engine…</p>
+          <p id="error" role="alert" hidden></p>
+          <button id="retry" class="secondary" type="button" hidden>Reload</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>Based on Robert Vanderbei’s original Java application. Python runs in your browser via
+        <a href="https://pyodide.org/">Pyodide</a>. <a href="https://github.com/pubino/median-sim">Source on GitHub</a>.</p>
+    </footer>
+    <noscript><p>Enable JavaScript to run Python in your browser.</p></noscript>
+  </main>
+</body>
+</html>

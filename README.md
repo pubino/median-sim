@@ -1,5 +1,13 @@
 # Median Simulator
 
+[Run in your browser](https://pubino.github.io/median-sim/).
+
+Compare the centroid, coordinatewise median, and ten Weiszfeld iterations for the
+same sample. The seed reproduces the Java radial sample and normalization. Use
+the slider to inspect one iteration or play the full sequence. When an iterate
+lands on a sample point, the browser uses the modified Weiszfeld rule, including
+the single-point case.
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#median-sim).
 
 An interactive Java application for visualizing the Weiszfeld algorithm for computing the geometric median. Originally developed by Professor Robert Vanderbei, Princeton University (1997).
@@ -102,3 +110,21 @@ This converges to the geometric median (also called the L1-median or Fermat poin
 - **Geometric Median**: Robust to outliers AND rotation-invariant
 
 The Cauchy distribution used for random points has heavy tails, often producing outliers that dramatically show the difference between these measures.
+
+## Browser development
+
+Preview the app locally using Docker or Python 3.13 with uv.
+
+```sh
+docker-compose up --build preview
+uv sync --locked
+uv run python scripts/build_site.py
+uv run python -m http.server 8000 --bind 127.0.0.1 --directory build/site
+```
+
+Run the same Java parity, Chromium, lint, and type checks used in CI.
+
+```sh
+docker-compose run --build --rm -T js-check
+docker-compose run --build --rm -T test
+```
