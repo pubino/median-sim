@@ -6,7 +6,7 @@ Compare the centroid, coordinatewise median, and ten Weiszfeld iterations for th
 same sample. The seed reproduces the Java radial sample and normalization. Use
 the slider to inspect one iteration or play the full sequence. When an iterate
 lands on a sample point, the browser uses the modified Weiszfeld rule, including
-the single-point case.
+the single-point case. [Vardi and Zhang (2000)](https://pmc.ncbi.nlm.nih.gov/articles/PMC26449/)
 
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#median-sim).
 
